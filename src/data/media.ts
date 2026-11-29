@@ -9,46 +9,42 @@ import type { MediaSource } from '../types';
  * `media` arrays in catalog.ts for your own CDN / licensed content in production.
  *
  * Each entry lists fallbacks: the player tries them in order if one fails.
+ * Sources: Internet Archive mirrors, Mux & Unified Streaming public HLS test streams (verified Nov 2026).
  */
-const GTV = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/';
+const ARCHIVE = 'https://archive.org/download/';
+const MUX_BBB = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+const USP_TOS = 'https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8';
 
-export const MEDIA: Record<string, { sources: MediaSource[]; still: string; seconds: number }> = {
+export const MEDIA: Record<string, { sources: MediaSource[]; still?: string; seconds: number }> = {
   bbb: {
     sources: [
-      { src: GTV + 'BigBuckBunny.mp4', type: 'mp4' },
-      { src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', type: 'hls' },
-      { src: 'https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4', type: 'mp4' },
+      { src: ARCHIVE + 'BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4', type: 'mp4' },
+      { src: MUX_BBB, type: 'hls' },
     ],
-    still: GTV + 'images/BigBuckBunny.jpg',
     seconds: 596,
   },
   sintel: {
     sources: [
-      { src: GTV + 'Sintel.mp4', type: 'mp4' },
-      { src: 'https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4', type: 'mp4' },
-      { src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', type: 'hls' },
+      { src: ARCHIVE + 'Sintel/sintel-2048-stereo.mp4', type: 'mp4' },
+      { src: ARCHIVE + 'Sintel/sintel-2048-stereo_512kb.mp4', type: 'mp4' },
+      { src: MUX_BBB, type: 'hls' },
     ],
-    still: GTV + 'images/Sintel.jpg',
     seconds: 888,
   },
   tos: {
     sources: [
-      { src: GTV + 'TearsOfSteel.mp4', type: 'mp4' },
-      {
-        src: 'https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8',
-        type: 'hls',
-      },
-      { src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', type: 'hls' },
+      { src: USP_TOS, type: 'hls' },
+      { src: ARCHIVE + 'Tears-of-Steel/tears_of_steel_720p.mp4', type: 'mp4' },
+      { src: 'https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov', type: 'mp4' },
     ],
-    still: GTV + 'images/TearsOfSteel.jpg',
     seconds: 734,
   },
   ed: {
     sources: [
-      { src: GTV + 'ElephantsDream.mp4', type: 'mp4' },
-      { src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', type: 'hls' },
+      { src: ARCHIVE + 'ElephantsDream/ed_hd.mp4', type: 'mp4' },
+      { src: ARCHIVE + 'ElephantsDream/ed_1024_512kb.mp4', type: 'mp4' },
+      { src: MUX_BBB, type: 'hls' },
     ],
-    still: GTV + 'images/ElephantsDream.jpg',
     seconds: 653,
   },
 };
