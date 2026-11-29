@@ -165,7 +165,7 @@ export function About() {
 
 export function Settings() {
   useTitle('Settings');
-  const { autoplay, setAutoplay, resetAll } = useStore();
+  const { autoplay, setAutoplay, intro, setIntro, resetAll } = useStore();
   const keys = [
     ['Space / K', 'Play / pause'],
     ['← / J', 'Back 10 seconds'],
@@ -184,6 +184,15 @@ export function Settings() {
             <span className="muted">Automatically start the next episode or recommendation.</span>
           </div>
           <button role="switch" aria-checked={autoplay} className="switch" onClick={() => setAutoplay(!autoplay)}>
+            <span />
+          </button>
+        </div>
+        <div className={`toggle-card${intro ? ' on' : ''}`} style={{ marginTop: 10 }}>
+          <div>
+            <strong>Play intro animation</strong>
+            <span className="muted">Show the STRMU intro when the app opens.</span>
+          </div>
+          <button role="switch" aria-checked={intro} className="switch" onClick={() => setIntro(!intro)}>
             <span />
           </button>
         </div>

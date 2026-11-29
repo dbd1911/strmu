@@ -25,6 +25,7 @@ interface Persisted {
   adImpressions: Record<string, number>; // per title id
   totalAds: number;
   autoplay: boolean;
+  intro: boolean;
 }
 
 const DEFAULTS: Persisted = {
@@ -38,6 +39,7 @@ const DEFAULTS: Persisted = {
   adImpressions: {},
   totalAds: 0,
   autoplay: true,
+  intro: true,
 };
 
 const KEY = 'strmu:v1';
@@ -75,6 +77,7 @@ interface StoreValue extends Persisted {
   addView: (id: string) => void;
   addAdImpression: (id: string) => void;
   setAutoplay: (v: boolean) => void;
+  setIntro: (v: boolean) => void;
   toasts: Toast[];
   toast: (text: string, tone?: Toast['tone']) => void;
   resetAll: () => void;
@@ -171,6 +174,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     addAdImpression: (id) =>
       patch((p) => ({ adImpressions: { ...p.adImpressions, [id]: (p.adImpressions[id] ?? 0) + 1 }, totalAds: p.totalAds + 1 })),
     setAutoplay: (v) => patch(() => ({ autoplay: v })),
+    setIntro: (v) => patch(() => ({ intro: v })),
     toasts,
     toast,
     resetAll: () => {

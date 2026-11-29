@@ -11,6 +11,7 @@ Runs in any modern browser and installs as an app on iOS and Android (PWA).
 ## Features
 
 ### For viewers
+- **Brand intro** — a custom animated STRMU sting on launch (logo draw-in, signal streaks, dive through the play button into the library). Tap / any key skips; can be turned off in Settings; respects reduced-motion
 - **Home** — rotating hero, Top 10, Continue Watching, “Because you watched…”, genre rows that mix studio and creator titles, native sponsored units
 - **Live TV** — Pluto-style channel guide with a 3-hour timeline, a “now” line, channel up/down, program progress, reminders, and synchronized “live” playback (every viewer sees the same point in the schedule)
 - **Browse & search** — filter by type (Movies / TV / Creators) and genre, sort, instant search across titles, cast, creators and channels (`/` to focus search)
