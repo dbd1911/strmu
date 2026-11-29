@@ -59,7 +59,9 @@ npm run preview    # serve the production build
 
 **Vercel / Netlify / Cloudflare Pages (works with private repos, free tiers):** import the GitHub repo and accept the detected defaults — `vercel.json` and `netlify.toml` are included (build `npm run build`, output `dist`, SPA rewrites).
 
-**GitHub Pages:** requires a public repo, or GitHub Pro for a private one. Set **Settings → Pages → Source: GitHub Actions**, then run the *Deploy to GitHub Pages* workflow from the Actions tab (it's manual-only by default; add a `push` trigger to deploy on every commit).
+**GitHub Pages:** requires a public repo, or GitHub Pro for a private one. Set **Settings → Pages → Source: GitHub Actions**, and every push to `main` deploys automatically (you can also run the *Deploy to GitHub Pages* workflow manually from the Actions tab).
+
+Live site: **https://dbd1911.github.io/strmu/**
 
 The build honors `BASE_PATH` (e.g. `/strmu/`) so it can be hosted at a domain root or a sub-path. A `404.html` copy of the app is emitted for SPA deep links on static hosts. Works as-is on Netlify, Vercel, Cloudflare Pages, S3/CloudFront, etc.
 
